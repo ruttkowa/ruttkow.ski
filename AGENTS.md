@@ -8,12 +8,12 @@ Personal website ruttkow.ski: a Jekyll 4.3 site (Liquid, Bootstrap SCSS, kramdow
 in `_posts/` and a `projects` collection in `_projects/`, built and deployed to GitHub Pages by
 `.github/workflows/jekyll.yml` on every push to `main`. Do not assume anything else.
 
-**This file holds only what every session needs. Everything else is in the wiki under `wiki/`**
-(start at [wiki/index.md](wiki/index.md)).
+**This file holds only what every session needs. Everything else is in the Forgejo wiki of
+`alex/ruttkow.ski`** (start at its `Home` page). It is the only copy; it never goes into this repo.
 
 ## Start of every session
 
-1. Read `wiki/project/owner-decision-log.md`.
+1. Read the wiki page `Owner Decision Log`.
 2. `git status`; never commit untracked or unrelated files (for example `.DS_Store`) without asking.
 3. Open work: the issues and milestones of `alex/ruttkow.ski` on the playbook's Forgejo instance
    (REST API `/api/v1`, token per command, see the playbook's secrets page).
@@ -29,7 +29,7 @@ in `_posts/` and a `projects` collection in `_projects/`, built and deployed to 
 - Forge split: code on GitHub, tracker on Forgejo (see Exceptions). Decisions go in issue comments.
 - Knowledge goes into the matching wiki article, not into this file.
 - This repo is public: no private hostnames, paths, client data or personal details in committed
-  files, the wiki included.
+  files. Such details belong in the Forgejo wiki.
 
 ## Commands
 
@@ -44,13 +44,13 @@ in `_posts/` and a `projects` collection in `_projects/`, built and deployed to 
 
 - Layouts in `_layouts/`, partials in `_includes/`, styles in `_sass/` (`base.scss`).
 - Projects: one folder per entry in `_projects/<slug>/`, images in `assets/images/projects/<slug>/`,
-  listed by `projects.html`, rendered by `_layouts/project.html`. See
-  [wiki/project/portfolio-entries.md](wiki/project/portfolio-entries.md).
+  listed by `projects.html`, rendered by `_layouts/project.html`. See the wiki page
+  `Portfolio Entries`.
 
 ## Traps that bite in every area
 
 - Files without front matter are copied into the site as they are; anything that must not be
-  published goes into `exclude:` in `_config.yml` (as `AGENTS.md`, `CLAUDE.md` and `wiki` do).
+  published goes into `exclude:` in `_config.yml` (as `AGENTS.md` and `CLAUDE.md` do).
 - The heading font has no umlauts; its `@font-face` is limited by `unicode-range` so they fall back.
 
 ## Exceptions to the playbook
@@ -58,6 +58,9 @@ in `_posts/` and a `projects` collection in `_projects/`, built and deployed to 
 - **Code on GitHub, tracker on Forgejo.** `origin` is GitHub (Pages deploys from there). Forgejo
   holds a read-only pull mirror of the code (synced hourly) and is used for issues and milestones
   only. Never push to the Forgejo repo.
-- **No forge wiki.** `wiki/` in the repo is the wiki, read in the file view on either forge; the
-  Forgejo wiki is switched off. `check-project.sh` warns about the missing forge wiki; that is
-  expected.
+- **Wiki only on Forgejo, no `wiki/` in the repo** (owner's decision: the GitHub repo is public).
+  The Forgejo repo is a mirror, so its wiki git repo rejects pushes; read and write pages through
+  the API (`/api/v1/repos/alex/ruttkow.ski/wiki/...`). Create a page with a title in words
+  ("Owner Decision Log" gives the URL `Owner-Decision-Log`); a hyphen in the title breaks links.
+  Every PATCH must send `title`. `check-project.sh` reports the missing `wiki/index.md` and the
+  missing GitHub wiki; both are expected.

@@ -5,7 +5,6 @@ title: "" # the name of your site, e.g. ACME Corp.
 exclude:
   - AGENTS.md
   - CLAUDE.md
-  - wiki
 
 permalink: /:year/:month/:day/:title/
 
