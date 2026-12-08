@@ -143,6 +143,7 @@ body{
 @font-face {
   font-family: munichmetal;
   src: url(../fonts/another_america.ttf);
+  unicode-range: U+0000-007F; /* font has no umlauts; let them fall back */
 }
 
 
@@ -396,4 +397,66 @@ pre {
 
 .vc-thumb {
   width: 15rem;
+}
+/* Projects */
+.project-card {
+  margin-bottom: 2.5rem;
+}
+.project-thumb {
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: .5rem;
+  margin-bottom: 1rem;
+  background: rgba(255, 255, 255, .05);
+}
+.project-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+}
+.project-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+.project-tech,
+.project-status {
+  font-size: .8rem;
+  padding: .15rem .55rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, .25);
+}
+.project-status {
+  color: $highlight;
+  border-color: $highlight;
+}
+.project-intro {
+  margin-bottom: 2rem;
+}
+.project-note {
+  font-size: .85rem;
+  color: $gray;
+}
+.project-gallery figure {
+  margin-bottom: 2rem;
+}
+.project-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: .5rem;
+}
+.project-gallery .portrait img {
+  max-height: 70vh;
+  width: auto;
+  max-width: 100%;
+  margin: 0 auto;
+}
+.project-gallery figcaption {
+  font-size: .9rem;
+  color: $gray;
+  margin-top: .5rem;
+  text-align: center;
 }

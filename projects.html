@@ -10,10 +10,24 @@ title: Projects
 
 
 <div class="row">
-    {% for project in site.projects %}
-    <div class="col-sm-12 col-md-6 col-lg-6">
-        <h2><a href="{{ project.url }}">{{ project.title }}</a></h2>
+    {% assign projects = site.projects | sort: 'order', 'last' %}
+    {% for project in projects %}
+    <div class="col-sm-12 col-md-6 col-lg-4 project-card">
+        {% if project.thumb %}
+        <a href="{{ project.url | relative_url }}" class="project-thumb">
+            <img src="{{ project.thumb | relative_url }}" alt="{{ project.title }}" loading="lazy">
+        </a>
+        {% endif %}
+        <h2><a href="{{ project.url | relative_url }}">{{ project.title }}</a></h2>
+        {% if project.pitch %}
+        <p>{{ project.pitch | split: '. ' | first | append: '.' }}</p>
+        {% if project.stack %}
+        <p class="project-meta">{% for tech in project.stack %}<span class="project-tech">{{ tech }}</span>{% endfor %}</p>
+        {% endif %}
+        {% if project.github %}<a href="{{ project.github }}">GitHub</a>{% endif %}
+        {% else %}
         {{ project.excerpt }}
+        {% endif %}
     </div>
     {% endfor %}
 </div>

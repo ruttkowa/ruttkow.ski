@@ -6,6 +6,38 @@ layout: full_screen
     <h1 class="munichmetal gold">{{ page.title }}</h1>
 </div>
 
+{% if page.pitch %}
+<div class="row justify-content-center project-intro">
+    <div class="col-sm-12 col-lg-8">
+        <p class="lead">{{ page.pitch }}</p>
+        {% if page.stack or page.status %}
+        <p class="project-meta">
+            {% if page.status %}<span class="project-status">{{ page.status }}</span>{% endif %}
+            {% for tech in page.stack %}<span class="project-tech">{{ tech }}</span>{% endfor %}
+        </p>
+        {% endif %}
+        {% if page.github or page.live %}
+        <p class="project-links">
+            {% if page.github %}<a class="btn btn-outline-light btn-sm" href="{{ page.github }}">GitHub</a>{% endif %}
+            {% if page.live %}<a class="btn btn-outline-light btn-sm" href="{{ page.live }}">Live demo</a>{% endif %}
+        </p>
+        {% endif %}
+        {% if page.note %}<p class="project-note">{{ page.note }}</p>{% endif %}
+    </div>
+</div>
+{% endif %}
+
+{% if page.gallery %}
+<div class="row project-gallery">
+    {% for shot in page.gallery %}
+    <figure class="{% if shot.portrait %}col-sm-6 col-md-4 col-lg-3 portrait{% else %}col-sm-12 col-lg-6{% endif %}">
+        <img src="{{ shot.src | relative_url }}" alt="{{ shot.alt }}" width="{{ shot.width }}" height="{{ shot.height }}" loading="lazy">
+        {% if shot.caption %}<figcaption>{{ shot.caption }}</figcaption>{% endif %}
+    </figure>
+    {% endfor %}
+</div>
+{% endif %}
+
 <div class="row">
 
     <div class="col-sm-12 col-md-12 col-lg-12">
@@ -17,8 +49,7 @@ layout: full_screen
 <div class="row">
 
     <div class="col-sm-12 col-md-12 col-lg-12">
-        <a href="/projects.html">Back to projects</a>
+        <a href="{{ '/projects/' | relative_url }}">Back to projects</a>
     </div>
 
 </div>
-
