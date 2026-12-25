@@ -64,3 +64,10 @@ in `_posts/` and a `projects` collection in `_projects/`, built and deployed to 
   ("Owner Decision Log" gives the URL `Owner-Decision-Log`); a hyphen in the title breaks links.
   Every PATCH must send `title`. `check-project.sh` reports the missing `wiki/index.md` and the
   missing GitHub wiki; both are expected.
+
+## Check the playbook for changes
+
+The shared rules live in the playbook `ruttkowa_ai_setup` and keep changing. This applies here too, although this repository is hosted on GitHub. At the start of every
+session, and again now and then in long sessions (at the latest before a new larger task), run
+`git -C ~/dev/ruttkowa_ai_setup pull --ff-only && git -C ~/dev/ruttkowa_ai_setup log --oneline -10`
+and reread what changed. If the pull fails, work with the local copy and say so.
